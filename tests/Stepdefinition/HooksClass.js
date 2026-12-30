@@ -11,21 +11,7 @@ Before(async function () {
 });
 
 After(async function (Scenario) {
-
-  //Takescreenshot only Failed Scenarios
-  if (Scenario.result.status === Status.FAILED) {
-    const scenarioName = Scenario.pickle.name
-      .trim()
-      .replace(/[^a-zA-Z0-9]/g, "_");
-    const screenshot = await this.page.screenshot({
-      path: `ScreenShots/${scenarioName}.png`,
-      fullPage: true,
-    });
-    await this.attach(screenshot, "image/png");
-  }
-  await baseUtils.pageClose(this.page);
-
-  console.log("---------After Scenario--------");
+console.log("---------After Scenario--------");
     await this.page.screenshot({path:"ScreenShots/image.png"})
     await this.page.screenshot({
       path: `ScreenShots/${Date.now()}.png`,
@@ -40,7 +26,19 @@ After(async function (Scenario) {
       path: `ScreenShots/${scenarioName}.png`,
       fullPage: true,
     });
+  //   await this.attach(screenshot, "image/png");
+
+  //Takescreenshot only Failed Scenarios
+  if (Scenario.result.status === Status.FAILED) {
+    const scenarioName = Scenario.pickle.name
+      .trim()
+      .replace(/[^a-zA-Z0-9]/g, "_");
+    const screenshot = await this.page.screenshot({
+      path: `ScreenShots/${scenarioName}.png`,
+      fullPage: true,
+    });
     await this.attach(screenshot, "image/png");
+  }
+  await baseUtils.pageClose(this.page);
+
 });
-
-
