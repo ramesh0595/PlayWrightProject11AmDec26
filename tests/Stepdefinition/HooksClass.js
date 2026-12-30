@@ -11,22 +11,6 @@ Before(async function () {
 });
 
 After(async function (Scenario) {
-  console.log("---------After Scenario--------");
-  //   await this.page.screenshot({path:"ScreenShots/image.png"})
-  //   await this.page.screenshot({
-  //     path: `ScreenShots/${Date.now()}.png`,
-  //     fullPage: true,
-  //   });
-
-  // TakeScreenshot all Passed and failed scenarios
-  //   const scenarioName = Scenario.pickle.name
-  //     .trim()
-  //     .replace(/[^a-zA-Z0-9]/g, "_");
-  //   const screenshot = await this.page.screenshot({
-  //     path: `ScreenShots/${scenarioName}.png`,
-  //     fullPage: true,
-  //   });
-  //   await this.attach(screenshot, "image/png");
 
   //Takescreenshot only Failed Scenarios
   if (Scenario.result.status === Status.FAILED) {
@@ -40,72 +24,23 @@ After(async function (Scenario) {
     await this.attach(screenshot, "image/png");
   }
   await baseUtils.pageClose(this.page);
+
+  console.log("---------After Scenario--------");
+    await this.page.screenshot({path:"ScreenShots/image.png"})
+    await this.page.screenshot({
+      path: `ScreenShots/${Date.now()}.png`,
+      fullPage: true,
+    });
+
+ // TakeScreenshot all Passed and failed scenarios
+    const scenarioName = Scenario.pickle.name
+      .trim()
+      .replace(/[^a-zA-Z0-9]/g, "_");
+    const screenshot = await this.page.screenshot({
+      path: `ScreenShots/${scenarioName}.png`,
+      fullPage: true,
+    });
+    await this.attach(screenshot, "image/png");
 });
 
-//Ordered Hooks
-// Before({order:1},async function () {
-//   console.log("---------Before Scenario--------1");
-// });
 
-// After({order:1},async function () {
-//   console.log("---------After Scenario--------1");
-// });
-
-// Before({order:2},async function () {
-//   console.log("---------Before Scenario--------2");
-// });
-
-// After({order:2},async function () {
-//   console.log("---------After Scenario--------2");
-// });
-
-// //Tagged Hooks
-// Before({tags:"@smoke"},async function () {
-//   console.log("---------Before Scenario--------1");
-// });
-
-// After({tags:"@smoke"},async function () {
-//   console.log("---------After Scenario--------1");
-// });
-
-// Before({tags:"@retest"},async function () {
-//   console.log("---------Before Scenario--------2");
-// });
-
-// After({tags:"@retest"},async function () {
-//   console.log("---------After Scenario--------2");
-// });
-
-//Multiple Tagged Hooks
-// Before({tags:"@smoke or @sanity"},async function () {
-//   console.log("---------Before Scenario--------1");
-// });
-
-// After({tags:"@smoke or @sanity"},async function () {
-//   console.log("---------After Scenario--------1");
-// });
-
-// Before({tags:"@retest"},async function () {
-//   console.log("---------Before Scenario--------2");
-// });
-
-// After({tags:"@retest"},async function () {
-//   console.log("---------After Scenario--------2");
-// });
-
-//Ordered and Tagged Hooks
-// Before({tags:"@smoke",order:1},async function () {
-//   console.log("---------Before Scenario--------1");
-// });
-
-// After({tags:"@smoke",order:1},async function () {
-//   console.log("---------After Scenario--------1");
-// });
-
-// Before({order:2},async function () {
-//   console.log("---------Before Scenario--------2");
-// });
-
-// After({order:2},async function () {
-//   console.log("---------After Scenario--------2");
-// });
