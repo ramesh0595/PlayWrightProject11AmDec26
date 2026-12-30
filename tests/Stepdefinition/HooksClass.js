@@ -11,7 +11,7 @@ Before(async function () {
 });
 
 After(async function (Scenario) {
-  console.log("---------After Scenario--------");
+console.log("---------After Scenario--------");
     await this.page.screenshot({path:"ScreenShots/image.png"})
     await this.page.screenshot({
       path: `ScreenShots/${Date.now()}.png`,
@@ -40,4 +40,5 @@ After(async function (Scenario) {
     await this.attach(screenshot, "image/png");
   }
   await baseUtils.pageClose(this.page);
+
 });
